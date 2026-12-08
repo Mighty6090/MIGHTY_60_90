@@ -1,0 +1,86 @@
+
+#include <iostream>
+#include <cstring>
+#include <cstdlib>
+
+using namespace std;
+
+class Library {
+public:
+    int id;
+    char name[100];
+    char author[100];
+    char student[100];
+    int price;
+    int pages;
+};
+
+int main() {
+    Library lib[20];
+    int input = 0;
+    int count = 0;
+
+    while (input != 3) {
+        cout << "\nEnter 1 to input details\n";
+        cout << "Enter 2 to display details\n";
+        cout << "Enter 3 to quit\n";
+        cout << "Enter your choice: ";
+        cin >> input;
+
+        switch (input) {
+            case 1:
+                if (count >= 20) {
+                    cout << "Library is full!" << endl;
+                    break;
+                }
+
+                cout << "Enter book ID: ";
+                cin >> lib[count].id;
+
+                cout << "Enter book name: ";
+                cin.ignore();
+                cin.getline(lib[count].name, 100);
+
+                cout << "Enter author name: ";
+                cin.getline(lib[count].author, 100);
+
+                cout << "Enter student name: ";
+                cin.getline(lib[count].student, 100);
+
+                cout << "Enter book price: ";
+                cin >> lib[count].price;
+
+                cout << "Enter book pages: ";
+                cin >> lib[count].pages;
+
+                count++;
+                break;
+
+            case 2:
+                if (count == 0) {
+                    cout << "No book details available!" << endl;
+                }
+
+                for (int i = 0; i < count; i++) {
+                    cout << "\nBook ID: " << lib[i].id << endl;
+                    cout << "Book Name: " << lib[i].name << endl;
+                    cout << "Author Name: " << lib[i].author << endl;
+                    cout << "Student Name: " << lib[i].student << endl;
+                    cout << "Book Price: " << lib[i].price << endl;
+                    cout << "Book Pages: " << lib[i].pages << endl;
+                }
+                break;
+
+            case 3:
+                cout << "Exiting program..." << endl;
+                break;
+
+            default:
+                cout << "You have entered a wrong value, please try again" << endl;
+                break;
+        }
+    }
+
+    return 0;
+}
+
